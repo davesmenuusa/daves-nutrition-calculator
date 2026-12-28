@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dave’s Hot Chicken Nutritional Calculator: Calories, Macros &amp; Sodium</title>
+<meta name="description" content="Free Dave’s Hot Chicken Nutritional Calculator. Build your order and see total calories, fat, sodium, carbs, protein and price on a live nutrition label, with heat-level calories.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How does the Dave's Hot Chicken nutritional calculator work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tap + next to each item you plan to order. The label updates right away with total calories, fat, sodium, carbs, protein and an estimated price. Tap − to remove an item or Reset to start again."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the heat level change the calories?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, a little. No Spice and Lite Mild tenders and sliders have about 60 fewer calories each than Mild through Reaper, because the hotter levels use more spiced oil. Use the heat switch to see both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many calories are in a Dave's tender?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A single tender has 550 calories at Mild and above, or 490 at No Spice and Lite Mild. It also has 35g of fat, 1,480mg of sodium, 31g of carbs and 25g of protein."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the highest-protein order?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sliders w/ Fries has 68g of protein. For the best protein per calorie, 10pc. Dave's Bites gives 41g for 750 calories."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the sodium so high?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fried, seasoned chicken and fries carry a lot of salt. One tender has 1,480mg, which is already about 64% of the 2,300mg daily value. Kale slaw is the lowest-sodium side at 170mg."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this an official Dave's Hot Chicken tool?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. This is an unofficial fan-made calculator and is not affiliated with Dave's Hot Chicken. Numbers come from public nutrition info and are estimates. Recipes and portions can vary by location."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a href="#" class="logo"><span class="lg" aria-hidden="true">N</span><span>Nutritional Calculator<small>for Dave’s Hot Chicken</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="#how">How It Works</a><a href="#macros">Macros</a><a href="#faq">FAQ</a></nav>
+    <a href="#calc" class="cta">Open Calculator</a>
+    <button class="hamb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="kick">Live nutrition label · 31 menu items</p>
+      <h1>Dave’s Hot Chicken Nutritional Calculator</h1>
+      <p class="lede">Ever wondered how much one hot chicken meal really adds up to? Pick your tenders, sliders, sides, sauces and shakes, and this Dave’s Hot Chicken Nutritional Calculator builds a nutrition label for your exact order. Calories, fat, sodium, carbs, protein and price, all in one place. Want prices for every item first? Browse the <a href="https://davesmenuusa.com/">full menu with prices</a>.</p>
+      <div class="h-btns"><a href="#calc" class="btn">Start Building</a><a href="#macros" class="btn ghost">See the Macros</a></div>
+      <ul class="facts"><li><b>550</b> cal per tender</li><li><b>1,480mg</b> sodium per tender</li><li><b>−60</b> cal at No Spice</li></ul>
+    </div>
+    <div class="label demo" aria-label="Example nutrition label for one single tender">
+      <p class="lb-t">Nutrition Facts</p>
+      <p class="lb-s">Example: 1 Single Tender (Mild+)</p>
+      <div class="lb-cal"><span>Calories</span><b>550</b></div>
+      <p class="lb-dv">% Daily Value*</p>
+      <div class="lb-r"><span><b>Total Fat</b> 35g</span><b>45%</b></div>
+      <div class="lb-r"><span><b>Sodium</b> 1,480mg</span><b>64%</b></div>
+      <div class="lb-r"><span><b>Total Carbs</b> 31g</span><b>11%</b></div>
+      <div class="lb-r last"><span><b>Protein</b> 25g</span><b>50%</b></div>
+      <p class="lb-f">*Based on a 2,000 calorie diet.</p>
+    </div>
+  </div>
+</section>
+<section class="calc" id="calc">
+  <div class="wrap">
+    <h2 class="h2">Build Your Order</h2>
+    <p class="sub">This is the Dave’s Hot Chicken Nutritional Calculator itself. Tap + to add items. The label on the right updates as you go. On a phone, it sits right below the list.</p>
+    <div class="calc-in">
+      <div class="pick"><div class="grp"><h3><span>🍗</span>Tenders, Sliders &amp; Plates</h3><ul><li><div class="it"><b>Single Tender</b><span>550 cal · 25g protein · $5.59</span></div><div class="qty"><button type="button" data-i="0" data-d="-1" aria-label="Remove Single Tender">−</button><output id="q0">0</output><button type="button" data-i="0" data-d="1" aria-label="Add Single Tender">+</button></div></li><li><div class="it"><b>Single Slider</b><span>680 cal · 31g protein · $7.99</span></div><div class="qty"><button type="button" data-i="1" data-d="-1" aria-label="Remove Single Slider">−</button><output id="q1">0</output><button type="button" data-i="1" data-d="1" aria-label="Add Single Slider">+</button></div></li><li><div class="it"><b>Tenders w/ Fries</b><span>1,350 cal · 56g protein · $15.00</span></div><div class="qty"><button type="button" data-i="2" data-d="-1" aria-label="Remove Tenders w/ Fries">−</button><output id="q2">0</output><button type="button" data-i="2" data-d="1" aria-label="Add Tenders w/ Fries">+</button></div></li><li><div class="it"><b>Sliders w/ Fries</b><span>1,620 cal · 68g protein · $17.50</span></div><div class="qty"><button type="button" data-i="3" data-d="-1" aria-label="Remove Sliders w/ Fries">−</button><output id="q3">0</output><button type="button" data-i="3" data-d="1" aria-label="Add Sliders w/ Fries">+</button></div></li><li><div class="it"><b>Tender &amp; 1 Slider w/ Fries</b><span>1,490 cal · 62g protein · $16.00</span></div><div class="qty"><button type="button" data-i="4" data-d="-1" aria-label="Remove Tender &amp; 1 Slider w/ Fries">−</button><output id="q4">0</output><button type="button" data-i="4" data-d="1" aria-label="Add Tender &amp; 1 Slider w/ Fries">+</button></div></li><li><div class="it"><b>1 Slider with Fries</b><span>1,110 cal · 37g protein · $11.00</span></div><div class="qty"><button type="button" data-i="5" data-d="-1" aria-label="Remove 1 Slider with Fries">−</button><output id="q5">0</output><button type="button" data-i="5" data-d="1" aria-label="Add 1 Slider with Fries">+</button></div></li></ul></div><div class="grp"><h3><span>🍟</span>Bites &amp; Top Loaded Fries</h3><ul><li><div class="it"><b>10pc. Dave&#x27;s Bites</b><span>750 cal · 41g protein · $8.00</span></div><div class="qty"><button type="button" data-i="6" data-d="-1" aria-label="Remove 10pc. Dave&#x27;s Bites">−</button><output id="q6">0</output><button type="button" data-i="6" data-d="1" aria-label="Add 10pc. Dave&#x27;s Bites">+</button></div></li><li><div class="it"><b>10pc. Dave&#x27;s Bites w/ Fries</b><span>1,190 cal · 48g protein · $11.00</span></div><div class="qty"><button type="button" data-i="7" data-d="-1" aria-label="Remove 10pc. Dave&#x27;s Bites w/ Fries">−</button><output id="q7">0</output><button type="button" data-i="7" data-d="1" aria-label="Add 10pc. Dave&#x27;s Bites w/ Fries">+</button></div></li><li><div class="it"><b>Small Top Loaded Fries</b><span>700 cal · 19g protein · $7.00</span></div><div class="qty"><button type="button" data-i="8" data-d="-1" aria-label="Remove Small Top Loaded Fries">−</button><output id="q8">0</output><button type="button" data-i="8" data-d="1" aria-label="Add Small Top Loaded Fries">+</button></div></li><li><div class="it"><b>Regular Top Loaded Fries</b><span>1,390 cal · 36g protein · $11.00</span></div><div class="qty"><button type="button" data-i="9" data-d="-1" aria-label="Remove Regular Top Loaded Fries">−</button><output id="q9">0</output><button type="button" data-i="9" data-d="1" aria-label="Add Regular Top Loaded Fries">+</button></div></li><li><div class="it"><b>Large Top Loaded Fries</b><span>1,630 cal · 51g protein · $15.00</span></div><div class="qty"><button type="button" data-i="10" data-d="-1" aria-label="Remove Large Top Loaded Fries">−</button><output id="q10">0</output><button type="button" data-i="10" data-d="1" aria-label="Add Large Top Loaded Fries">+</button></div></li></ul></div><div class="grp"><h3><span>🥦</span>Dave&#x27;s NOT Chicken (Cauliflower)</h3><ul><li><div class="it"><b>Single Cauli Tender</b><span>400 cal · 2g protein · $8.99</span></div><div class="qty"><button type="button" data-i="11" data-d="-1" aria-label="Remove Single Cauli Tender">−</button><output id="q11">0</output><button type="button" data-i="11" data-d="1" aria-label="Add Single Cauli Tender">+</button></div></li><li><div class="it"><b>Single Cauli Slider</b><span>520 cal · 8g protein · $9.99</span></div><div class="qty"><button type="button" data-i="12" data-d="-1" aria-label="Remove Single Cauli Slider">−</button><output id="q12">0</output><button type="button" data-i="12" data-d="1" aria-label="Add Single Cauli Slider">+</button></div></li><li><div class="it"><b>Cauli Tenders with Fries</b><span>1,040 cal · 10g protein · $19.00</span></div><div class="qty"><button type="button" data-i="13" data-d="-1" aria-label="Remove Cauli Tenders with Fries">−</button><output id="q13">0</output><button type="button" data-i="13" data-d="1" aria-label="Add Cauli Tenders with Fries">+</button></div></li><li><div class="it"><b>10 pc. Cauliflower Bites</b><span>590 cal · 8g protein · $7.99</span></div><div class="qty"><button type="button" data-i="14" data-d="-1" aria-label="Remove 10 pc. Cauliflower Bites">−</button><output id="q14">0</output><button type="button" data-i="14" data-d="1" aria-label="Add 10 pc. Cauliflower Bites">+</button></div></li></ul></div><div class="grp"><h3><span>🥗</span>Sides</h3><ul><li><div class="it"><b>Fries</b><span>440 cal · 6g protein · $4.29</span></div><div class="qty"><button type="button" data-i="15" data-d="-1" aria-label="Remove Fries">−</button><output id="q15">0</output><button type="button" data-i="15" data-d="1" aria-label="Add Fries">+</button></div></li><li><div class="it"><b>Cheese Fries</b><span>450 cal · 7g protein · $4.49</span></div><div class="qty"><button type="button" data-i="16" data-d="-1" aria-label="Remove Cheese Fries">−</button><output id="q16">0</output><button type="button" data-i="16" data-d="1" aria-label="Add Cheese Fries">+</button></div></li><li><div class="it"><b>Mac &amp; Cheese</b><span>290 cal · 14g protein · $4.49</span></div><div class="qty"><button type="button" data-i="17" data-d="-1" aria-label="Remove Mac &amp; Cheese">−</button><output id="q17">0</output><button type="button" data-i="17" data-d="1" aria-label="Add Mac &amp; Cheese">+</button></div></li><li><div class="it"><b>Kale Slaw</b><span>270 cal · 2g protein · $4.59</span></div><div class="qty"><button type="button" data-i="18" data-d="-1" aria-label="Remove Kale Slaw">−</button><output id="q18">0</output><button type="button" data-i="18" data-d="1" aria-label="Add Kale Slaw">+</button></div></li><li><div class="it"><b>Side of Cheese Sauce</b><span>25 cal · 1g protein · $0.75</span></div><div class="qty"><button type="button" data-i="19" data-d="-1" aria-label="Remove Side of Cheese Sauce">−</button><output id="q19">0</output><button type="button" data-i="19" data-d="1" aria-label="Add Side of Cheese Sauce">+</button></div></li></ul></div><div class="grp"><h3><span>🥣</span>Sauces</h3><ul><li><div class="it"><b>Dave&#x27;s Sauce</b><span>290 cal · 0g protein · $0.50</span></div><div class="qty"><button type="button" data-i="20" data-d="-1" aria-label="Remove Dave&#x27;s Sauce">−</button><output id="q20">0</output><button type="button" data-i="20" data-d="1" aria-label="Add Dave&#x27;s Sauce">+</button></div></li><li><div class="it"><b>Ranch Sauce</b><span>200 cal · 0g protein · $0.50</span></div><div class="qty"><button type="button" data-i="21" data-d="-1" aria-label="Remove Ranch Sauce">−</button><output id="q21">0</output><button type="button" data-i="21" data-d="1" aria-label="Add Ranch Sauce">+</button></div></li><li><div class="it"><b>Honey Sauce</b><span>140 cal · 0g protein · $0.50</span></div><div class="qty"><button type="button" data-i="22" data-d="-1" aria-label="Remove Honey Sauce">−</button><output id="q22">0</output><button type="button" data-i="22" data-d="1" aria-label="Add Honey Sauce">+</button></div></li><li><div class="it"><b>Reaper Sauce</b><span>210 cal · 0g protein · $0.75</span></div><div class="qty"><button type="button" data-i="23" data-d="-1" aria-label="Remove Reaper Sauce">−</button><output id="q23">0</output><button type="button" data-i="23" data-d="1" aria-label="Add Reaper Sauce">+</button></div></li></ul></div><div class="grp"><h3><span>🥤</span>Shakes &amp; Drinks</h3><ul><li><div class="it"><b>Small Chocolate Shake</b><span>610 cal · 13g protein · $4.79</span></div><div class="qty"><button type="button" data-i="24" data-d="-1" aria-label="Remove Small Chocolate Shake">−</button><output id="q24">0</output><button type="button" data-i="24" data-d="1" aria-label="Add Small Chocolate Shake">+</button></div></li><li><div class="it"><b>Small Vanilla Shake</b><span>590 cal · 13g protein · $4.79</span></div><div class="qty"><button type="button" data-i="25" data-d="-1" aria-label="Remove Small Vanilla Shake">−</button><output id="q25">0</output><button type="button" data-i="25" data-d="1" aria-label="Add Small Vanilla Shake">+</button></div></li><li><div class="it"><b>Regular Chocolate Shake</b><span>760 cal · 17g protein · $5.79</span></div><div class="qty"><button type="button" data-i="26" data-d="-1" aria-label="Remove Regular Chocolate Shake">−</button><output id="q26">0</output><button type="button" data-i="26" data-d="1" aria-label="Add Regular Chocolate Shake">+</button></div></li><li><div class="it"><b>Oreo Top Loaded Shake</b><span>860 cal · 15g protein · $7.50</span></div><div class="qty"><button type="button" data-i="27" data-d="-1" aria-label="Remove Oreo Top Loaded Shake">−</button><output id="q27">0</output><button type="button" data-i="27" data-d="1" aria-label="Add Oreo Top Loaded Shake">+</button></div></li><li><div class="it"><b>Frozen Strawberry Lemonade</b><span>200 cal · 0g protein · $3.69</span></div><div class="qty"><button type="button" data-i="28" data-d="-1" aria-label="Remove Frozen Strawberry Lemonade">−</button><output id="q28">0</output><button type="button" data-i="28" data-d="1" aria-label="Add Frozen Strawberry Lemonade">+</button></div></li><li><div class="it"><b>20 oz. Coke</b><span>240 cal · 0g protein · $2.99</span></div><div class="qty"><button type="button" data-i="29" data-d="-1" aria-label="Remove 20 oz. Coke">−</button><output id="q29">0</output><button type="button" data-i="29" data-d="1" aria-label="Add 20 oz. Coke">+</button></div></li><li><div class="it"><b>20 oz. Diet Coke</b><span>0 cal · 0g protein · $2.99</span></div><div class="qty"><button type="button" data-i="30" data-d="-1" aria-label="Remove 20 oz. Diet Coke">−</button><output id="q30">0</output><button type="button" data-i="30" data-d="1" aria-label="Add 20 oz. Diet Coke">+</button></div></li></ul></div></div>
+      <aside class="live">
+        <div class="label">
+          <p class="lb-t">Nutrition Facts</p>
+          <p class="lb-s" id="srv">Your order: 0 items</p>
+          <div class="heat-sw" role="group" aria-label="Heat level"><button type="button" class="on" data-h="hot">Mild – Reaper</button><button type="button" data-h="low">No Spice / Lite Mild</button></div>
+          <div class="lb-cal"><span>Calories</span><b id="tc">0</b></div>
+          <p class="lb-dv">% Daily Value*</p>
+          <div class="lb-r"><span><b>Total Fat</b> <i id="tf">0g</i></span><b id="pf">0%</b></div>
+          <div class="bar"><i id="bf"></i></div>
+          <div class="lb-r"><span><b>Sodium</b> <i id="ts">0mg</i></span><b id="ps">0%</b></div>
+          <div class="bar"><i id="bs"></i></div>
+          <div class="lb-r"><span><b>Total Carbs</b> <i id="tcb">0g</i></span><b id="pc">0%</b></div>
+          <div class="bar"><i id="bc"></i></div>
+          <div class="lb-r"><span><b>Protein</b> <i id="tp">0g</i></span><b id="pp">0%</b></div>
+          <div class="bar"><i id="bp"></i></div>
+          <div class="lb-price"><span>Estimated price</span><b id="tpr">$0.00</b></div>
+          <p class="lb-f">*Based on a 2,000 calorie diet: fat 78g, sodium 2,300mg, carbs 275g, protein 50g. Drink sodium is not listed and counts as 0.</p>
+          <button type="button" class="reset" id="reset">Reset order</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2 class="h2">How the Calculator Works</h2>
+    <p class="sub">Using the Dave’s Hot Chicken Nutritional Calculator takes three quick steps, and you’ll know exactly what you’re eating before you order.</p>
+    <div class="steps">
+      <article><b>01</b><h3>Add your items</h3><p>Use + and − on any item. Ordering two tenders? Tap + twice. Everything from sauces to bottled drinks is included.</p></article>
+      <article><b>02</b><h3>Set your heat</h3><p>Pick Mild – Reaper or No Spice / Lite Mild. The lower heat levels save about 50 to 120 calories on tenders, sliders and plates.</p></article>
+      <article><b>03</b><h3>Read your label</h3><p>Totals and % Daily Value in the Dave’s Hot Chicken Nutritional Calculator update live, along with the estimated price, so you can trade calories and dollars side by side.</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec grey" id="macros">
+  <div class="wrap nar">
+    <h2 class="h2">Protein Per Calorie: The Smart Picks</h2>
+    <p>Want the most protein for your calories? Here’s the honest answer: the leaner the order, the better the ratio. Bites come out on top because there’s no bun and no fries. The numbers below use the same data as the Dave’s Hot Chicken Nutritional Calculator above.</p>
+    <div class="tw"><table><thead><tr><th>Item</th><th>Protein</th><th>Calories</th><th>Cal per 1g protein</th></tr></thead><tbody>
+      <tr><td>10pc. Dave’s Bites</td><td>41g</td><td>750</td><td>18</td></tr>
+      <tr><td>Mac &amp; Cheese</td><td>14g</td><td>290</td><td>21</td></tr>
+      <tr><td>Single Tender</td><td>25g</td><td>550</td><td>22</td></tr>
+      <tr><td>Single Slider</td><td>31g</td><td>680</td><td>22</td></tr>
+      <tr><td>Tenders w/ Fries</td><td>56g</td><td>1,350</td><td>24</td></tr>
+      <tr><td>Sliders w/ Fries</td><td>68g</td><td>1,620</td><td>24</td></tr>
+    </tbody></table></div>
+    <p class="note">Want every item with fat, sodium and carbs in one big table? See the full <a href="https://davesmenuusa.com/daves-hot-chicken-nutrition/">Dave’s Hot Chicken Nutrition Facts</a>.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">Easy Swaps That Save Calories</h2>
+    <p class="sub">You don’t have to skip Dave’s to eat a bit lighter. Try these swaps in the Dave’s Hot Chicken Nutritional Calculator and watch the label drop.</p>
+    <div class="swaps">
+      <article><p class="sw"><s>Fries</s><span>→</span><b>Kale Slaw</b></p><h3>Save 170 calories</h3><p>Slaw is 270 calories versus 440 for fries, and it cuts sodium from 1,200mg to just 170mg.</p></article>
+      <article><p class="sw"><s>Dave’s Sauce</s><span>→</span><b>Honey Sauce</b></p><h3>Save 150 calories</h3><p>Honey is 140 calories with zero fat. Dave’s Sauce is 290 calories and 30g of fat.</p></article>
+      <article><p class="sw"><s>Mild</s><span>→</span><b>Lite Mild</b></p><h3>Save 60 calories</h3><p>A single tender drops from 550 to 490 calories at the lower heat levels.</p></article>
+      <article><p class="sw"><s>Small Shake</s><span>→</span><b>Diet Coke</b></p><h3>Save 590+ calories</h3><p>A small shake is 590 to 610 calories. A Diet Coke or Coke Zero is zero.</p></article>
+    </div>
+  </div>
+</section>
+<section class="sec grey">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2 l">Sodium, Fat and Allergens</h2>
+      <p>Most people open a Dave’s Hot Chicken Nutritional Calculator for calories, but sodium is the number to watch here. A single tender has 1,480mg, which is about 64% of a full day’s limit. A plate like Tenders w/ Fries reaches 3,630mg, which is more than a whole day on its own.</p>
+      <p>Fat adds up through the sauces and shakes. One small cup of Dave’s Sauce has 30g of fat, and a regular chocolate shake has 58g. If you’re tracking macros, the Dave’s Hot Chicken Nutritional Calculator helps you spot these quickly.</p>
+      <p>Have a food allergy? Check the <a href="https://davesmenuusa.com/daves-hot-chicken-allergen-menu/">allergen chart</a> before you order, since the chicken is breaded and fried in shared oil. Avoiding wheat? Read about the <a href="https://davesmenuusa.com/daves-hot-chicken-gluten-free/">gluten-free options</a> first, because there are very few.</p>
+    </div>
+    <div class="dv">
+      <h3>One order vs. a full day</h3>
+      <div><span>Tenders w/ Fries sodium</span><b>158%</b><i style="width:100%"></i></div>
+      <div><span>Sliders w/ Fries fat</span><b>112%</b><i style="width:100%"></i></div>
+      <div><span>Single Tender sodium</span><b>64%</b><i style="width:64%"></i></div>
+      <div><span>Kale Slaw sodium</span><b>7%</b><i style="width:7%"></i></div>
+      <p>% of daily value, based on 2,300mg sodium and 78g fat.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="faq">
+  <div class="wrap nar">
+    <h2 class="h2">Frequently Asked Questions</h2>
+    <p class="sub">Common questions about the Dave’s Hot Chicken Nutritional Calculator and the numbers behind it.</p>
+<details open><summary>How does the Dave&#x27;s Hot Chicken nutritional calculator work?</summary><p>Tap + next to each item you plan to order. The label updates right away with total calories, fat, sodium, carbs, protein and an estimated price. Tap − to remove an item or Reset to start again.</p></details>
+<details><summary>Does the heat level change the calories?</summary><p>Yes, a little. No Spice and Lite Mild tenders and sliders have about 60 fewer calories each than Mild through Reaper, because the hotter levels use more spiced oil. Use the heat switch to see both.</p></details>
+<details><summary>How many calories are in a Dave&#x27;s tender?</summary><p>A single tender has 550 calories at Mild and above, or 490 at No Spice and Lite Mild. It also has 35g of fat, 1,480mg of sodium, 31g of carbs and 25g of protein.</p></details>
+<details><summary>What is the highest-protein order?</summary><p>Sliders w/ Fries has 68g of protein. For the best protein per calorie, 10pc. Dave&#x27;s Bites gives 41g for 750 calories.</p></details>
+<details><summary>Why is the sodium so high?</summary><p>Fried, seasoned chicken and fries carry a lot of salt. One tender has 1,480mg, which is already about 64% of the 2,300mg daily value. Kale slaw is the lowest-sodium side at 170mg.</p></details>
+<details><summary>Is this an official Dave&#x27;s Hot Chicken tool?</summary><p>No. This is an unofficial fan-made calculator and is not affiliated with Dave&#x27;s Hot Chicken. Numbers come from public nutrition info and are estimates. Recipes and portions can vary by location.</p></details>
+  </div>
+</section>
+</main>
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <a href="#" class="logo"><span class="lg" aria-hidden="true">N</span><span>Nutritional Calculator<small>for Dave’s Hot Chicken</small></span></a>
+      <p>Build your order, read the label and know your numbers before you eat. A free, fan-made Dave’s Hot Chicken Nutritional Calculator.</p>
+      <a href="#calc" class="ft-btn">Open the calculator →</a>
+    </div>
+    <div class="ft-col">
+      <h3>On this page</h3>
+      <a href="#calc">Calculator</a><a href="#how">How It Works</a><a href="#macros">Protein Per Calorie</a><a href="#faq">FAQ</a>
+    </div>
+    <div class="ft-col">
+      <h3>Daily values used</h3>
+      <ul class="ft-dv"><li><span>Calories</span><b>2,000</b></li><li><span>Fat</span><b>78g</b></li><li><span>Sodium</span><b>2,300mg</b></li><li><span>Carbs</span><b>275g</b></li><li><span>Protein</span><b>50g</b></li></ul>
+    </div>
+  </div>
+  <div class="ft-bot"><div class="wrap"><p>Disclaimer: This is an unofficial fan guide and calculator. It is not affiliated with, endorsed or sponsored by Dave’s Hot Chicken. All trademarks belong to their owners. Nutrition values and prices are estimates and may vary by location.</p></div></div>
+</footer>
+<script>
+(function(){
+var D=[["Single Tender", 5.59, 550, 35, 1480, 31, 25, 490], ["Single Slider", 7.99, 680, 43, 1420, 42, 31, 620], ["Tenders w/ Fries", 15.0, 1350, 71, 3630, 115, 56, 1230], ["Sliders w/ Fries", 17.5, 1620, 87, 3900, 145, 68, 1500], ["Tender & 1 Slider w/ Fries", 16.0, 1490, 79, 3950, 130, 62, 1370], ["1 Slider with Fries", 11.0, 1110, 63, 2620, 104, 37, 1060], ["10pc. Dave's Bites", 8.0, 750, 45, 2000, 41, 41, 750], ["10pc. Dave's Bites w/ Fries", 11.0, 1190, 65, 3200, 100, 48, 1190], ["Small Top Loaded Fries", 7.0, 700, 39, 1860, 68, 19, 700], ["Regular Top Loaded Fries", 11.0, 1390, 74, 3800, 144, 36, 1390], ["Large Top Loaded Fries", 15.0, 1630, 88, 4570, 158, 51, 1630], ["Single Cauli Tender", 8.99, 400, 28, 1020, 35, 2, 400], ["Single Cauli Slider", 9.99, 520, 37, 960, 40, 8, 520], ["Cauli Tenders with Fries", 19.0, 1040, 58, 2700, 117, 10, 1040], ["10 pc. Cauliflower Bites", 7.99, 590, 37, 760, 55, 8, 590], ["Fries", 4.29, 440, 20, 1200, 58, 6, 440], ["Cheese Fries", 4.49, 450, 20, 1340, 60, 7, 450], ["Mac & Cheese", 4.49, 290, 16, 1090, 25, 14, 290], ["Kale Slaw", 4.59, 270, 26, 170, 8, 2, 270], ["Side of Cheese Sauce", 0.75, 25, 1, 380, 4, 1, 25], ["Dave's Sauce", 0.5, 290, 30, 230, 3, 0, 290], ["Ranch Sauce", 0.5, 200, 21, 260, 3, 0, 200], ["Honey Sauce", 0.5, 140, 0, 0, 34, 0, 140], ["Reaper Sauce", 0.75, 210, 22, 270, 3, 0, 210], ["Small Chocolate Shake", 4.79, 610, 47, 280, 46, 13, 610], ["Small Vanilla Shake", 4.79, 590, 47, 200, 43, 13, 590], ["Regular Chocolate Shake", 5.79, 760, 58, 350, 61, 17, 760], ["Oreo Top Loaded Shake", 7.5, 860, 58, 390, 84, 15, 860], ["Frozen Strawberry Lemonade", 3.69, 200, 0, 0, 52, 0, 200], ["20 oz. Coke", 2.99, 240, 0, 0, 65, 0, 240], ["20 oz. Diet Coke", 2.99, 0, 0, 0, 0, 0, 0]],Q=D.map(function(){return 0}),H='hot',DV=[78,2300,275,50];
+function f(n){return Math.round(n).toLocaleString('en-US')}
+function up(){var t=[0,0,0,0,0,0],n=0;D.forEach(function(d,i){if(!Q[i])return;n+=Q[i];t[0]+=Q[i]*(H=='low'?d[7]:d[2]);t[1]+=Q[i]*d[3];t[2]+=Q[i]*d[4];t[3]+=Q[i]*d[5];t[4]+=Q[i]*d[6];t[5]+=Q[i]*d[1];document.getElementById('q'+i).textContent=Q[i]});
+D.forEach(function(d,i){document.getElementById('q'+i).textContent=Q[i];document.getElementById('q'+i).parentNode.parentNode.classList.toggle('sel',Q[i]>0)});
+document.getElementById('srv').textContent='Your order: '+n+(n==1?' item':' items');
+document.getElementById('tc').textContent=f(t[0]);
+var ids=[['tf','pf','bf','g'],['ts','ps','bs','mg'],['tcb','pc','bc','g'],['tp','pp','bp','g']];
+ids.forEach(function(x,k){var v=t[k+1],p=Math.round(v/DV[k]*100);document.getElementById(x[0]).textContent=f(v)+x[3];document.getElementById(x[1]).textContent=p+'%';var b=document.getElementById(x[2]);b.style.width=Math.min(p,100)+'%';b.className=p>100?'over':''});
+document.getElementById('tpr').textContent='$'+t[5].toFixed(2);}
+document.querySelectorAll('.qty button').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;Q[i]=Math.max(0,Math.min(20,Q[i]+ +b.dataset.d));up()})});
+document.querySelectorAll('.heat-sw button').forEach(function(b){b.addEventListener('click',function(){H=b.dataset.h;document.querySelectorAll('.heat-sw button').forEach(function(x){x.classList.toggle('on',x==b)});up()})});
+document.getElementById('reset').addEventListener('click',function(){Q=Q.map(function(){return 0});up()});
+up();
+var hb=document.querySelector('.hamb'),hd=document.querySelector('.hd');hb.addEventListener('click',function(){var o=hd.classList.toggle('open');hb.setAttribute('aria-expanded',o)});hd.querySelectorAll('.nav a,.cta').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');hb.setAttribute('aria-expanded','false')})});
+})();
+</script>
+</body>
+</html>
